@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- GANTI: Judul tab browser -->
+  <title>Selamat Hari Ibu — Bunda</title>
+  <meta name="description" content="Kartu ucapan Hari Ibu digital yang hangat dan interaktif." />
+
+  <!-- Google Fonts: tipografi elegan & mudah dibaca -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animasi latar: kelopak bunga & partikel hati lembut -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigasi kecil yang rapi di bagian atas -->
+  <header class="site-header" id="top">
+    <nav class="nav-pill" aria-label="Navigasi halaman">
+      <a href="#surat">Surat</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#syukur">Syukur</a>
+      <a href="#peluk">Peluk</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================================================
+         1. HERO SECTION
+         GANTI: Nama/panggilan Ibu dan subjudul sesuai keinginan
+         ====================================================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow--blush" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--sage" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          22 Desember · Hari Ibu
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+        </p>
+
+        <!-- GANTI: [Nama/Panggilan Ibu] misalnya "Mama", "Bunda", atau "Ibu" -->
+        <h1 id="hero-title" class="hero-title">
+          Selamat Hari Ibu,<br />
+          <span class="hero-name">Bunda!</span>
+        </h1>
+
+        <!-- GANTI: Subjudul singkat yang menyentuh -->
+        <p class="hero-subtitle">
+          Terima kasih telah menjadi rumah paling hangat, doa yang tak pernah lelah,
+          dan cahaya paling lembut di setiap langkah hidupku.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#surat" class="btn btn-primary" id="btn-open-letter-nav">
+            <span>Buka Surat</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Ornamen botani sederhana di sudut bawah hero -->
+      <svg class="hero-botanical hero-botanical--left" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <path d="M20 170C45 120 75 75 135 28" stroke="#9CAF9A" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M52 126C30 116 18 96 20 76C42 82 54 98 52 126Z" fill="#DCE5D9" stroke="#8DA28A" stroke-width="1.2"/>
+        <path d="M78 92C98 96 116 110 120 128C100 126 84 112 78 92Z" fill="#DCE5D9" stroke="#8DA28A" stroke-width="1.2"/>
+        <path d="M104 60C82 52 72 34 74 16C94 22 106 38 104 60Z" fill="#F6DCE0" stroke="#C48B82" stroke-width="1.2"/>
+        <circle cx="136" cy="28" r="8" fill="#F6DCE0" stroke="#C48B82" stroke-width="1.2"/>
+        <circle cx="148" cy="36" r="5" fill="#FDF4EC" stroke="#C48B82" stroke-width="1.2"/>
+      </svg>
+
+      <svg class="hero-botanical hero-botanical--right" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <path d="M160 170C135 120 105 75 45 28" stroke="#9CAF9A" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M128 126C150 116 162 96 160 76C138 82 126 98 128 126Z" fill="#DCE5D9" stroke="#8DA28A" stroke-width="1.2"/>
+        <path d="M102 92C82 96 64 110 60 128C80 126 96 112 102 92Z" fill="#DCE5D9" stroke="#8DA28A" stroke-width="1.2"/>
+        <path d="M76 60C98 52 108 34 106 16C86 22 74 38 76 60Z" fill="#F6DCE0" stroke="#C48B82" stroke-width="1.2"/>
+        <circle cx="44" cy="28" r="8" fill="#F6DCE0" stroke="#C48B82" stroke-width="1.2"/>
+        <circle cx="32" cy="36" r="5" fill="#FDF4EC" stroke="#C48B82" stroke-width="1.2"/>
+      </svg>
+    </section>
+
+    <!-- ======================================================
+         2. SURAT INTERAKTIF (AMPLOP YANG BISA DIKLIK)
+         GANTI: Isi pesan surat & nama pengirim di dalam elemen .letter-paper
+         ====================================================== -->
+    <section class="section letter-section" id="surat" aria-labelledby="letter-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Sepucuk Surat</span>
+          <h2 id="letter-heading" class="section-title">Pesan Kecil dari Hatiku</h2>
+          <p class="section-desc">Ketuk amplop di bawah ini untuk membuka surat yang sudah kusiapkan khusus untuk Bunda.</p>
+        </div>
+
+        <div class="envelope-stage reveal">
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <button
+              type="button"
+              class="envelope"
+              id="envelope-btn"
+              aria-expanded="false"
+              aria-controls="letter-card"
+              aria-label="Klik untuk membuka surat ucapan Hari Ibu"
+            >
+              <!-- Bagian dalam / belakang amplop -->
+              <span class="envelope-back" aria-hidden="true"></span>
+
+              <!-- Kertas surat yang mengintip dari dalam amplop -->
+              <span class="envelope-preview-sheet" aria-hidden="true">
+                <span class="preview-line preview-line--short"></span>
+                <span class="preview-line"></span>
+                <span class="preview-line"></span>
+                <span class="preview-line preview-line--med"></span>
+              </span>
+
+              <!-- Lipatan kiri, kanan, bawah amplop -->
+              <span class="envelope-side envelope-side--left" aria-hidden="true"></span>
+              <span class="envelope-side envelope-side--right" aria-hidden="true"></span>
+              <span class="envelope-bottom" aria-hidden="true"></span>
+
+              <!-- Tutup atas amplop (animasi flip 3D) -->
+              <span class="envelope-flap" aria-hidden="true"></span>
+
+              <!-- Segel lilin rose-gold dengan ikon hati -->
+              <span class="wax-seal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </span>
+
+              <span class="envelope-label" aria-hidden="true">Untuk Bunda</span>
+            </button>
+
+            <p class="envelope-hint" id="envelope-hint">
+              Ketuk segel hati untuk membuka surat
+            </p>
+          </div>
+
+          <!-- Kertas surat terbuka -->
+          <article class="letter-paper" id="letter-card" aria-hidden="true">
+            <div class="letter-paper-header">
+              <div class="letter-stamp" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span>22 Des</span>
+              </div>
+              <p class="letter-date">Hari Ibu · Penuh Kasih</p>
+            </div>
+
+            <!-- GANTI: Sapaan pembuka surat -->
+            <p class="letter-greeting">Untuk Bunda tersayang,</p>
+
+            <!-- Isi pesan ucapan -->
+            <div class="letter-body">
+              <p>Aku mau ngucapin makasih buat ibu terbaik yang aku punya. Makasih ya, Bun, udah selalu ada di saat aku senang, sedih, dan setiap kali aku butuh bantuan. 🥰</p>
+              <p>Terima kasih juga atas segala jasa dan kasih sayang yang Bunda berikan tanpa pernah meminta imbalan sedikit pun. 💕</p>
+              <p>Aku juga mau minta maaf karena selama ini masih banyak salahnya—kadang nggak mau nurut atau bahkan sampai membantah perintah Bunda. Maaf juga ya, Bun, karena cuma ini yang aku bisa kasih. Selamat Hari Ibu, Bunda! 💐🤍</p>
+            </div>
+
+            <!-- Nama pengirim di tanda tangan -->
+            <div class="letter-signature">
+              <p class="sig-closing">Dengan penuh sayang,</p>
+              <p class="sig-name">Kak Lau</p>
+            </div>
+
+            <div class="letter-footer-actions">
+              <button type="button" class="btn btn-ghost" id="btn-close-letter">
+                Lipat Kembali Surat
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         3. GALERI KENANGAN
+         GANTI: File foto di folder images/ (foto-1.jpg s.d. foto-6.jpg)
+         dan ubah atribut src, alt, serta teks caption di bawah tiap foto.
+         ====================================================== -->
+    <section class="section gallery-section" id="galeri" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Album Hangat</span>
+          <h2 id="gallery-heading" class="section-title">Galeri Kenangan</h2>
+          <p class="section-desc">Potret-potret sederhana yang selalu membuatku tersenyum setiap mengingatnya. Klik foto untuk melihat lebih besar.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- Foto 1 -->
+          <figure class="photo-card reveal" tabindex="0" role="button" aria-label="Perbesar foto 1">
+            <div class="photo-frame">
+              <img src="images/foto-1.jpg" alt="Potret keluarga hangat bersama Bunda" loading="lazy" style="object-position: center 22%;" />
+            </div>
+            <figcaption class="photo-caption">Keluarga kecil kita yang penuh kehangatan 🏡</figcaption>
+          </figure>
+
+          <!-- Foto 2 -->
+          <figure class="photo-card reveal" tabindex="0" role="button" aria-label="Perbesar foto 2">
+            <div class="photo-frame">
+              <img src="images/foto-2.jpg" alt="Momen manis dan lucu Bunda bersama anak-anak" loading="lazy" style="object-position: center 20%;" />
+            </div>
+            <figcaption class="photo-caption">Momen lucu &amp; manis bareng anak-anak 🥰</figcaption>
+          </figure>
+
+          <!-- Foto 3 -->
+          <figure class="photo-card reveal" tabindex="0" role="button" aria-label="Perbesar foto 3">
+            <div class="photo-frame">
+              <img src="images/foto-3.jpg" alt="Senyum tenang Bunda sambil memegang cangkir kopi" loading="lazy" style="object-position: center 25%;" />
+            </div>
+            <figcaption class="photo-caption">Senyum tenang Bunda sambil menikmati kopi ☕</figcaption>
+          </figure>
+
+          <!-- Foto 4 -->
+          <figure class="photo-card reveal" tabindex="0" role="button" aria-label="Perbesar foto 4">
+            <div class="photo-frame">
+              <img src="images/foto-4.jpg" alt="Kebersamaan Bunda dan Ayah" loading="lazy" style="object-position: center 20%;" />
+            </div>
+            <figcaption class="photo-caption">Kebersamaan hangat yang selalu berharga 💕</figcaption>
+          </figure>
+
+          <!-- Foto 5 -->
+          <figure class="photo-card reveal" tabindex="0" role="button" aria-label="Perbesar foto 5">
+            <div class="photo-frame">
+              <img src="images/foto-5.jpg" alt="Bunda saat menjalani perjalanan ibadah di Tanah Suci" loading="lazy" style="object-position: center 60%;" />
+            </div>
+            <figcaption class="photo-caption">Langkah penuh berkah di Tanah Suci 🤍</figcaption>
+          </figure>
+
+          <!-- Foto 6 -->
+          <figure class="photo-card reveal" tabindex="0" role="button" aria-label="Perbesar foto 6">
+            <div class="photo-frame">
+              <img src="images/foto-6.jpg" alt="Potret Bunda di dalam masjid yang mulia" loading="lazy" style="object-position: center 24%;" />
+            </div>
+            <figcaption class="photo-caption">Doa terbaik untuk Bunda di tempat yang mulia 🤲</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         4. 3 HAL YANG PALING AKU SYUKURI DARI IBU
+         GANTI: Isi ketiga kartu syukur di bawah ini sesuai ceritamu
+         ====================================================== -->
+    <section class="section gratitude-section" id="syukur" aria-labelledby="gratitude-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Rasa Terima Kasih</span>
+          <h2 id="gratitude-heading" class="section-title">3 Hal yang Paling Aku Syukuri dari Bunda</h2>
+          <p class="section-desc">Ada banyak sekali alasannya, tapi inilah tiga hal kecil yang selalu tinggal paling dekat di hatiku.</p>
+        </div>
+
+        <div class="gratitude-grid">
+          <!-- Kartu 1 -->
+          <article class="gratitude-card reveal">
+            <div class="gratitude-num">01</div>
+            <div class="gratitude-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+            <!-- GANTI: Judul & deskripsi kartu 1 -->
+            <h3>Kesabaran &amp; Kasih Tanpa Syarat</h3>
+            <p>Bunda selalu memeluk kekuranganku dengan sabar dan mencintaiku tanpa pernah meminta balasan apa pun.</p>
+          </article>
+
+          <!-- Kartu 2 -->
+          <article class="gratitude-card reveal">
+            <div class="gratitude-num">02</div>
+            <div class="gratitude-icon gratitude-icon--sage" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1L12 3z"/>
+              </svg>
+            </div>
+            <!-- GANTI: Judul & deskripsi kartu 2 -->
+            <h3>Doa yang Tak Pernah Putus</h3>
+            <p>Di setiap langkah yang kutempuh, aku tahu ada doa tulus Bunda yang diam-diam menjaga dan menguatkanku.</p>
+          </article>
+
+          <!-- Kartu 3 -->
+          <article class="gratitude-card reveal">
+            <div class="gratitude-num">03</div>
+            <div class="gratitude-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 11l9-7 9 7"/>
+                <path d="M5 10v10h14V10"/>
+                <path d="M9.5 20v-6h5v6"/>
+              </svg>
+            </div>
+            <!-- GANTI: Judul & deskripsi kartu 3 -->
+            <h3>Selalu Menjadi Rumah Pulang</h3>
+            <p>Sejauh apa pun aku melangkah dan selelah apa pun hariku, suara Bunda selalu membuat segalanya terasa tenang kembali.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         5. TOMBOL KEJUTAN / PELUK VIRTUAL
+         ====================================================== -->
+    <section class="section hug-section" id="peluk" aria-labelledby="hug-heading">
+      <div class="container">
+        <div class="hug-card reveal">
+          <span class="section-tag">Peluk Jarak Jauh</span>
+          <h2 id="hug-heading" class="section-title">Kalau Hari Ini Terasa Lelah</h2>
+          <p class="section-desc">
+            Tekan tombol di bawah ini untuk menerima pelukan hangat virtual beserta sedikit taburan cinta dari aku.
+          </p>
+
+          <button type="button" class="btn btn-hug" id="btn-hug">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span>Kirim Peluk Virtual</span>
+          </button>
+
+          <!-- Pesan manis yang muncul saat tombol diklik -->
+          <div class="hug-message" id="hug-message" role="status" aria-live="polite" hidden>
+            <p class="hug-message-text" id="hug-message-text"></p>
+            <span class="hug-counter" id="hug-counter"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Dibuat dengan penuh cinta untuk <strong>Bunda</strong> · oleh Kak Lau</p>
+    <p class="footer-note">Selamat Hari Ibu, semoga Bunda sehat dan bahagia selalu.</p>
+  </footer>
+
+  <!-- Lightbox untuk memperbesar foto galeri -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Tampilan foto besar" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Tutup foto">&times;</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Foto sebelumnya">&#8249;</button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Foto berikutnya">&#8250;</button>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       6. KONTROL MUSIK LATAR (OPSIONAL)
+       GANTI: Letakkan file lagu pilihanmu di folder proyek yang sama
+       dengan nama "musik.mp3" (atau ubah atribut src di bawah).
+       ====================================================== -->
+  <audio id="bg-music" loop preload="metadata">
+    <source src="musik.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button
+    type="button"
+    class="music-fab"
+    id="music-toggle"
+    aria-pressed="false"
+    aria-label="Putar musik latar"
+    title="Putar / jeda musik latar"
+  >
+    <span class="music-icon music-icon--play" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+    </span>
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="music-label" id="music-label">Putar Musik</span>
+  </button>
+
+  <!-- Toast pemberitahuan lembut (misal jika musik.mp3 belum ditambahkan) -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
